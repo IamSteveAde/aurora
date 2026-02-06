@@ -8,93 +8,97 @@ import {
 export default function HowAuroraWorks() {
   return (
     <section className="relative bg-white text-[#1A1A1A]">
-      <div className="max-w-6xl mx-auto px-6 py-32">
-        {/* Header */}
-        <div className="max-w-3xl mx-auto text-center">
+      <div className="max-w-7xl mx-auto px-6 py-36">
+        {/* ================= HEADER ================= */}
+        <div className="max-w-3xl">
           <h2 className="text-3xl md:text-4xl font-semibold text-[#0B1F3A]">
             How AURORA OS Works
           </h2>
-          <p className="mt-6 text-lg text-slate-600">
-            AURORA OS enables access through a progressive, trust-led flow —
-            designed to be compliant, scalable, and inclusive by default.
+          <p className="mt-6 text-lg text-slate-600 leading-relaxed">
+            AURORA OS enables access through a progressive, trust-led system
+            lifecycle — designed to be compliant, scalable, and inclusive by
+            default.
           </p>
         </div>
 
-        {/* Timeline */}
-        <div className="relative mt-24">
-          {/* Central spine */}
-          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-slate-200" />
+        {/* ================= SYSTEM FLOW ================= */}
+        <div className="mt-24 relative">
+          {/* Vertical system spine */}
+          <div className="absolute left-6 top-0 h-full w-px bg-slate-200" />
 
-          <div className="space-y-24">
+          <div className="space-y-20">
             {[
               {
                 step: "01",
                 icon: Smartphone,
                 title: "Device Activation",
                 description:
-                  "AURORA OS is preloaded on partner-manufactured devices, ensuring secure and standardized deployment from day one.",
+                  "AURORA OS is preloaded on partner-manufactured devices, creating a standardized, secure foundation at the point of distribution.",
               },
               {
                 step: "02",
                 icon: UserCheck,
                 title: "Identity Creation",
                 description:
-                  "Users onboard through licensed partners, establishing verified identity with explicit consent and local compliance.",
+                  "Users onboard through licensed local partners, establishing verified identity with explicit consent and regulatory alignment.",
               },
               {
                 step: "03",
                 icon: Layers,
-                title: "Service Access",
+                title: "Progressive Service Access",
                 description:
-                  "Financial, health, and commerce services are unlocked progressively as trust and usage grow.",
+                  "Financial, health, and commerce services are unlocked incrementally as trust, usage, and reputation develop.",
               },
               {
                 step: "04",
                 icon: TrendingUp,
-                title: "Trust & Growth",
+                title: "Trust Accumulation & Growth",
                 description:
-                  "Users build digital reputation, access better services, and participate fully in the digital economy.",
+                  "Users build digital reputation, qualify for enhanced services, and participate fully in the formal digital economy.",
               },
-            ].map(({ step, icon: Icon, title, description }, index) => (
-              <div
-                key={step}
-                className={`relative grid grid-cols-1 md:grid-cols-12 gap-10 items-start`}
-              >
-                {/* Left side */}
-                <div
-                  className={`md:col-span-5 ${
-                    index % 2 === 0
-                      ? "md:col-start-1 md:text-right"
-                      : "md:col-start-8 md:text-left"
-                  }`}
-                >
-                  <div className="inline-flex items-center gap-4 mb-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1BB6A7]/15 text-[#1BB6A7]">
-                      <Icon size={22} />
-                    </div>
-                    <span className="text-sm tracking-widest text-[#1BB6A7] font-medium">
+            ].map(({ step, icon: Icon, title, description }) => (
+              <div key={step} className="relative pl-20">
+                {/* Node */}
+                <div className="absolute left-[22px] top-2 h-3 w-3 rounded-full bg-[#1BB6A7]" />
+
+                {/* Content */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  {/* Step marker */}
+                  <div className="lg:col-span-2">
+                    <span className="text-sm tracking-[0.3em] text-[#1BB6A7] font-medium">
                       STEP {step}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl font-semibold text-[#0B1F3A]">
-                    {title}
-                  </h3>
-                  <p className="mt-4 text-slate-600 leading-relaxed">
-                    {description}
-                  </p>
-                </div>
+                  {/* Main content */}
+                  <div className="lg:col-span-10">
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1BB6A7]/15 text-[#1BB6A7]">
+                        <Icon size={22} />
+                      </div>
 
-                {/* Timeline node */}
-                <div className="hidden md:flex md:col-span-2 justify-center">
-                  <div className="relative flex items-center justify-center">
-                    <div className="h-4 w-4 rounded-full bg-[#1BB6A7]" />
-                    <div className="absolute h-10 w-10 rounded-full border border-[#1BB6A7]/30" />
+                      <div>
+                        <h3 className="text-xl font-semibold text-[#0B1F3A]">
+                          {title}
+                        </h3>
+                        <p className="mt-3 text-slate-600 leading-relaxed max-w-2xl">
+                          {description}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             ))}
           </div>
+        </div>
+
+        {/* ================= CLOSING STATEMENT ================= */}
+        <div className="mt-28 max-w-3xl">
+          <p className="text-lg text-slate-600 leading-relaxed">
+            This lifecycle ensures access is earned, trusted, and expanded —
+            protecting users, partners, and regulators while enabling scale.
+          </p>
         </div>
       </div>
     </section>

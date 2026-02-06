@@ -13,6 +13,8 @@ import ScrollToTop from "./components/scroll-to-top";
 import Aoscompo from "@/utils/aos";
 
 
+
+
 /* -------------------------------------
    FONT
 ------------------------------------- */
@@ -60,6 +62,7 @@ export default function RootLayout({
             
           </ThemeProvider>
         </AppContextProvider>
+       
       </body>
     </html>
   );
