@@ -1,0 +1,258 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+
+/* -------------------------------------
+   AURORA OS BRAND COLORS
+------------------------------------- */
+const BRAND = {
+  deep: "#0B1F3A",
+  primary: "#1BB6A7",
+};
+
+export default function Header() {
+  const [onDark, setOnDark] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  /* --------------------------------------------------
+     Detect dark sections
+  -------------------------------------------------- */
+  useEffect(() => {
+    const sections =
+      document.querySelectorAll<HTMLElement>("section[data-dark]");
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setOnDark(entries.some((entry) => entry.isIntersecting));
+      },
+      {
+        rootMargin: "-80px 0px -70% 0px",
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  /* --------------------------------------------------
+     Lock scroll on mobile menu
+  -------------------------------------------------- */
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+  }, [menuOpen]);
+
+  return (
+    <>
+      {/* ================= HEADER ================= */}
+      <header
+        className={`
+          fixed top-0 left-0 w-full z-50
+          backdrop-blur-xl
+          transition-colors duration-300
+          ${onDark ? "bg-transparent text-white" : "bg-white/80"}
+        `}
+      >
+        <div className="mx-auto px-6 lg:max-w-screen-xl">
+          <div className="flex items-center justify-between h-20">
+            {/* LOGO */}
+            <Link href="/" className="z-50 flex items-center">
+              <Image
+                src="/images/logo/aurora.svg"
+                alt="AURORA OS"
+                width={150}
+                height={32}
+                priority
+                className="object-contain"
+              />
+            </Link>
+
+            {/* DESKTOP NAV */}
+            <nav className="hidden md:flex items-center gap-12">
+              
+
+              <NavItem onDark={onDark} href="/#what-is-aurora-os">
+                What Is AURORA
+              </NavItem>
+
+              <NavItem onDark={onDark} href="/#capabilities">
+                Capabilities
+              </NavItem>
+
+              <NavItem onDark={onDark} href="/#partners">
+                Partners
+              </NavItem>
+
+              <NavItem onDark={onDark} href="/#governance">
+                Governance
+              </NavItem>
+
+              <NavItem onDark={onDark} href="/#build-on-aurora">
+                Build on AURORA
+              </NavItem>
+
+              <NavItem onDark={onDark} href="/#contact">
+                Contact
+              </NavItem>
+            </nav>
+
+            {/* MOBILE TOGGLE */}
+            <button
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="
+                md:hidden z-50
+                h-11 w-11
+                rounded-full
+                flex items-center justify-center
+                backdrop-blur-xl
+                bg-white/20
+                border border-white/30
+                shadow-[0_8px_30px_rgba(0,0,0,0.18)]
+                transition hover:bg-white/30
+              "
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* ================= MOBILE MENU ================= */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-40 bg-[#0B1F3A]/95 backdrop-blur-2xl">
+          <nav className="h-full flex flex-col items-center justify-center">
+            
+
+            <Divider />
+
+            <MobileNavItem
+              href="/#what-is-aurora-os"
+              onClick={() => setMenuOpen(false)}
+            >
+              What Is AURORA OS
+            </MobileNavItem>
+
+            <Divider />
+
+            <MobileNavItem
+              href="/#capabilities"
+              onClick={() => setMenuOpen(false)}
+            >
+              Capabilities
+            </MobileNavItem>
+
+            <Divider />
+
+            <MobileNavItem
+              href="/#partners"
+              onClick={() => setMenuOpen(false)}
+            >
+              Partners
+            </MobileNavItem>
+
+            <Divider />
+
+            <MobileNavItem
+              href="/#governance"
+              onClick={() => setMenuOpen(false)}
+            >
+              Governance
+            </MobileNavItem>
+
+            <Divider />
+
+            <MobileNavItem
+              href="/#build-on-aurora"
+              onClick={() => setMenuOpen(false)}
+            >
+              Build on AURORA
+            </MobileNavItem>
+
+            <Divider />
+
+            <MobileNavItem
+              href="/#contact"
+              onClick={() => setMenuOpen(false)}
+            >
+              Contact
+            </MobileNavItem>
+          </nav>
+        </div>
+      )}
+    </>
+  );
+}
+
+/* ======================================================
+   DESKTOP NAV ITEM
+====================================================== */
+function NavItem({
+  href,
+  children,
+  onDark,
+}: {
+  href: string;
+  children: React.ReactNode;
+  onDark: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`
+        text-[11px] tracking-[0.32em] uppercase
+        transition-colors duration-300
+        ${
+          onDark
+            ? "text-white/90 hover:text-white"
+            : "text-[#0B1F3A]/85 hover:text-[#0B1F3A]"
+        }
+      `}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/* ======================================================
+   MOBILE NAV ITEM
+====================================================== */
+function MobileNavItem({
+  href,
+  children,
+  onClick,
+}: {
+  href: string;
+  children: React.ReactNode;
+  onClick: () => void;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      className="
+        text-white/90
+        text-sm
+        tracking-[0.35em]
+        uppercase
+        py-5
+        transition hover:text-white
+      "
+    >
+      {children}
+    </Link>
+  );
+}
+
+/* ======================================================
+   DIVIDER
+====================================================== */
+function Divider() {
+  return (
+    <div className="w-40 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+  );
+}
